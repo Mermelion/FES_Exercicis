@@ -59,6 +59,19 @@ for valor in entrades_humitat:
 # Mantén tots els fitxers dins de la carpeta temporal.
 # TODO: importa Path i TemporaryDirectory i prova els dos camins.
 
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as carpeta:
+    ruta = Path(carpeta) / "absent.txt"
+    try:
+        with open(ruta, "r", encoding="utf-8") as fitxer:
+            fitxer.read()
+    except FileNotFoundError:
+        print("Fitxer absent")
+    finally:
+        print("Intent acabat")
+
 # Exercici 4 - Repte opcional. Filtrar lectures de temperatura
 # Defineix filtrar_temperatures(textos) que retorni (valides, rebutjades).
 # valides és la llista de floats finits dins del rang simulat [-40, 85] °C.
