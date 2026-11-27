@@ -4,6 +4,7 @@
 # Executa des de l'arrel: python 08_moduls/01_moduls_exercicis.py
 ###
 
+
 # Exercici 1 - Bàsic. Magnitud d'una mesura
 # Importa math amb l'àlies matematiques. Calcula el mòdul d'un vector de
 # components x i y amb sqrt(x * x + y * y).
