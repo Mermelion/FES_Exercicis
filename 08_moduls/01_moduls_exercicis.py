@@ -13,6 +13,9 @@ x = 3.0
 y = 4.0
 # TODO: escriu les importacions i els càlculs.
 
+import math as matematiques
+print(matematiques.sqrt(x * x + y * y))
+
 # Exercici 2 - Bàsic. Conversions reutilitzables
 # Importa conversions amb l'àlies conv i utilitza les seves funcions.
 # Converteix cada temperatura a kelvins i cada tensió a volts.
@@ -23,6 +26,19 @@ temperatures = [-10.0, 0.0, 25.0]
 tensions_mv = [0, 3300, 5000]
 # TODO: obtén i mostra dues llistes amb les conversions.
 
+import conversions as conv
+
+temperatures_kelvin = []
+tensions_volts = []
+
+for temp in temperatures:
+    temperatures_kelvin.append(conv.celsius_a_kelvin(temp))
+print(temperatures_kelvin)
+
+for voltatges in tensions_mv:
+    tensions_volts.append(conv.milivolts_a_volts(voltatges))
+print(tensions_volts)
+
 # Exercici 3 - Intermedi. Resum d'una xarxa de sensors
 # Importa únicament mitjana del mòdul sensors.
 # Crea un diccionari de mitjanes amb els mateixos identificadors que dades.
@@ -30,6 +46,12 @@ tensions_mv = [0, 3300, 5000]
 # El mòdul sensors ja defineix el tractament de la llista buida.
 dades = {"T1": [20.0, 22.0], "T2": [18.0], "T3": []}
 # TODO: reutilitza la funció importada per a cada sensor.
+
+from sensors import mitjana
+mitjanes = {}
+for key, value in dades.items():
+    mitjanes[key] = mitjana(value)
+print(mitjanes)
 
 # Exercici 4 - Repte opcional. Un programa reutilitzable
 # Defineix informe_sensor(nom, lectures) que retorni un diccionari amb
@@ -42,3 +64,14 @@ dades = {"T1": [20.0, 22.0], "T2": [18.0], "T3": []}
 # Protegeix TOTES les demostracions del fitxer amb __name__ == '__main__'.
 # En importar el fitxer no s'ha de mostrar cap sortida.
 # TODO: reorganitza les demostracions dels exercicis 1–3 dins de main().
+
+def informe_sensor(nom, lectures):
+    informe = {
+        "nom": nom,
+        "nombre": len(lectures),
+        "mitjana": mitjana(lectures)
+    }
+    return(informe)
+
+print(informe_sensor('T1', [20.0, 22.0]))
+print(informe_sensor('T0', []))
