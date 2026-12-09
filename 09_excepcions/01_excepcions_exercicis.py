@@ -79,5 +79,32 @@ with TemporaryDirectory() as carpeta:
 # Crea una funció validar_temperatura(text) i reutilitza-la al bucle.
 # Entrada següent. Retorn esperat: ([-40.0, 21.5, 85.0], 3).
 # Amb [] ha de retornar ([], 0). Amb ['nan', 'inf'] ha de retornar ([], 2).
-textos = ["-40", "21.5", "85", "86", "avaria", "nan"]
+textos = ["-40", "21.5", "85", "86", "avaria", "nan"] 
+# ['nan', 'inf']
+# []
 # TODO: captura ValueError per cada lectura i continua amb les següents.
+
+def validar_temperatures(text):
+    try:
+        valor = float(text)
+    except (ValueError, TypeError):
+        return None
+    
+    if -40 <= valor <= 85:
+        return valor
+    return None
+
+def filtrar_temperatures(textos):
+    llista_t = []
+    comptador = 0
+
+    for text in textos:
+        valor = validar_temperatures(text)
+        if valor is not None:
+            llista_t.append(valor)
+        else:
+            comptador += 1
+
+    return llista_t, comptador
+
+print(filtrar_temperatures(textos))
