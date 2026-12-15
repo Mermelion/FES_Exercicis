@@ -23,13 +23,27 @@ class Sensor:
         self.unitat = unitat
         self.lectures = []
 
-    def registrar(valor):
+    def registrar(self, valor):
       if isinstance(valor, bool) or not isinstance(valor, (int, float)) or not isfinite(valor):
         raise ValueError("Lectura rebutjada")
+      self.lectures.append(valor)
          
-
-Temperatura = Sensor("T1", "ºC")
+Temperatura = Sensor("T1", "°C")
 Humitat = Sensor("H1", "%")
+
+print(Temperatura.nom, Temperatura.unitat, Temperatura.lectures)
+print(Humitat.nom, Humitat.unitat, Humitat.lectures)
+
+for dada in (20.0, 24.0):
+  Temperatura.registrar(dada)
+
+Humitat.registrar(55.0)
+
+for dada_dolenta in ["error", True, float("inf")]:
+  try:
+    Temperatura.registrar(dada_dolenta)
+  except ValueError:
+    print("Lectura rebutjada")
 
 print(Temperatura.nom, Temperatura.unitat, Temperatura.lectures)
 print(Humitat.nom, Humitat.unitat, Humitat.lectures)
