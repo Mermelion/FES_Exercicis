@@ -54,10 +54,10 @@ def mitjana_historic(ruta):
         suma += diccionario["valor"]
     return suma / len(archivo)
 
-with TemporaryDirectory() as carpeta:
-    ruta = Path(carpeta) / "JSON.json"
-    desar_configuracio(ruta, historic)
-    print(mitjana_historic(ruta))
+# with TemporaryDirectory() as carpeta:
+#     ruta = Path(carpeta) / "JSON.json"
+#     desar_configuracio(ruta, historic)
+#     print(mitjana_historic(ruta))
     
 # Exercici 3 - Intermedi - Detectar JSON malmès
 # Implementa carregar_o_informar(ruta). Retorna les dades si json.load té èxit.
@@ -66,6 +66,29 @@ with TemporaryDirectory() as carpeta:
 # Casos de prova, fitxer absent, text '{"actiu":' i text '{"actiu": true}'.
 # L'últim cas retorna {"actiu": True}. Un JSON null retorna None sense avís.
 text_incomplet = '{"actiu":'
+text_incomplet2 = '{"actiu": true}'
+
+def carregar_o_informar(ruta):
+    try:
+        with open(ruta, "r", encoding="utf-8") as fitxer:
+            archivo = json.load(fitxer)
+        return archivo
+    except FileNotFoundError:
+        print("Fitxer absent")
+        return None
+    except json.JSONDecodeError:
+        print("JSON invàlid")
+        return None
+
+with TemporaryDirectory() as carpeta:
+    ruta = Path(carpeta) / "JSON.json"
+
+    print(carregar_o_informar(ruta))
+
+    for contenido in (text_incomplet, text_incomplet2, "null"):
+        with open(ruta, "w", encoding="utf-8") as fitxer:
+            fitxer.write(contenido)
+        print(carregar_o_informar(ruta))
 
 # Exercici 4 - Repte opcional - Històric de sensors
 # Implementa afegir_lectura(ruta, lectura). Si el fitxer falta, parteix de [].

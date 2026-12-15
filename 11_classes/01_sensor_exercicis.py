@@ -4,6 +4,8 @@
 # Els exercicis 1-3 construeixen progressivament la mateixa classe Sensor.
 ###
 
+from math import isfinite
+
 # Exercici 1 - Bàsic - Construcció i instàncies
 # Defineix Sensor amb __init__(nom, unitat) i els atributs nom, unitat i
 # lectures, una llista buida pròpia de cada instància.
@@ -14,6 +16,23 @@
 # H1 % []
 # Cas límit. Dos sensors acabats de crear han de tenir historials independents.
 
+class Sensor:
+    
+    def __init__(self, nom, unitat):
+        self.nom = nom
+        self.unitat = unitat
+        self.lectures = []
+
+    def registrar(valor):
+      if isinstance(valor, bool) or not isinstance(valor, (int, float)) or not isfinite(valor):
+        raise ValueError("Lectura rebutjada")
+         
+
+Temperatura = Sensor("T1", "ºC")
+Humitat = Sensor("H1", "%")
+
+print(Temperatura.nom, Temperatura.unitat, Temperatura.lectures)
+print(Humitat.nom, Humitat.unitat, Humitat.lectures)
 
 # Exercici 2 - Bàsic - Registrar i validar
 # Afegeix registrar(valor). Accepta int i float finits, rebutja bool, textos,
@@ -26,6 +45,7 @@
 # Sortida esperada per cada intent rebutjat. Lectura rebutjada
 # Després dels intents, l'històric de T1 ha de continuar sent [20.0, 24.0].
 # Cas límit. 0 és vàlid i float("nan") ha de provocar ValueError.
+
 
 
 # Exercici 3 - Intermedi - Consultar l'estat
